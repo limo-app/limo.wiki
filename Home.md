@@ -1,10 +1,8 @@
 # Limo tutorial
----
 
 This is a short introduction to Limo which demonstrates some of the core features by going over an example setup for the game Skyrim.
 
 ## Adding a new application
----
 
 On first launch you will be created with a dialog for adding a new target application to Limo.
 
@@ -73,7 +71,6 @@ can select which version of the backup target is active (i.e has the name of the
 *Backup* column.
 
 ## Setting up deployers
----
 Now that the new application has been created, it is time to tell Limo where the installed mods should be deployed to. 
 As described above, this is done by so called *deployers* which are available in 3 different types:
 
@@ -138,7 +135,6 @@ In Skyrim's case this is
 </p>
 
 ##(Optional) Setting up a NexusMods API key
----
 To get an API key, you first have to create an account on the NexusMods [website](https://www.nexusmods.com/) and then generate a
 new key through your [account settings](https://www.nexusmods.com/users/myaccount?tab=api).
 Afterwards, open the Limo settings by clicking the button in the top right corner of the main window. The *Set API key* button in the
@@ -148,7 +144,6 @@ which has the advantage that you do not have to enter a password to access the A
 device.
 
 ##Installing mods
----
 Once you are done setting up deployers you can start installing some mods. Limo offers 2 methods of installing a new mod:
 
  1. Drag and drop archives or directories into the *Mods* or *Deployers* tab. This extract archives if needed and then imports the mod. 
@@ -221,7 +216,6 @@ At this point you can either repeat this process for all other mods or, alternat
 </p>
 
 ##(Optional) Adding tags
----
 While the number of mods installed for this tutorial is fairly low, keeping track of which mod does what in large mod lists can be difficult. 
 To make this task a little easier, you can create tags which can then be assigned either manually or automatically to your mods. 
 As an example, this tutorial will show you how to create a tag that will be automatically applied to all mods containing a plugin file
@@ -272,7 +266,6 @@ filter panel (which will reapply all auto tags for all mods) or by right clickin
 </p>
 
 ##Deploying mods and resolving conflicts
----
 When installing mods you will inevitably run into conflicts, where either more than one mod is trying to overwrite the same file or mods are overwriting
 new files created by other mods. To view and resolve these conflicts, click on the *Deployers* tab and then select the *Data* deployer. 
 
@@ -361,7 +354,6 @@ to any of the deployers. If you click *Deploy* while this profile is active, all
 switch to your *Default* profile and click *Deploy* again.
 
 ## (Optional) Updating mods
----
 Limo can check your installed mods for available updates on the NexusMods website, if you have set an API key. This only works if Limo
 knows the mod URL, which is always the case for mods downloaded directly through Limo. If you manually downloaded a mod, you can add its URL
 by right clicking the mod in the *Mods* tab and selecting *Edit Sources* and then placing the URL in the *Remote source* field. As an example for how
@@ -391,7 +383,6 @@ If you want to remove the *[Has Updates]* tag and the green coloring from a mod 
 select *Suppress Update*. This will ignore the current version of the mod during future update checks, but you will get a new notification when the
 mod receives another update.
 
----
 
 ## If you have made it this far you should be familiar with the basics of Limo. Have fun modding!
 
