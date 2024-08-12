@@ -33,7 +33,8 @@ checkbox *Import deployers* appears. This option will create some default deploy
 
 Once you are done with the dialog, the new app is created and the main window will show. Here you will find 4 tabs:
 
-###App
+### App
+
 This tab gives an overview of the application, including how many mods are currently installed and which deployers you have created. 
 You may also add a number of tools, which are simply named commands, in the *Tools* widget. For this tutorial, a tool named *protontricks*
 with the command *protontricks 489830 --gui* has been added as an example. All tools can be launched from within Limo with the button
@@ -54,15 +55,18 @@ Alternatively, create a script file containing all commands and then enter the p
 	<img src="images/app_tab.png"/>
 </p>
 
-###Mods
+### Mods
+
 All the mods you have installed for this app will be listed here. This view can be used to edit, remove or filter your installed mods. 
 
-###Deployers
+### Deployers
+
 In order to use an installed mod in your application, it first has to be hard linked or copied from the staging directory to the apps installation directory. 
 This is done by a number of deployers, each of which manages its own load order of mods and has a seperate directory to which mods will
 be deployed. You can add, remove and edit them as well as their load order in this tab.
 
-###Backups
+### Backups
+
 Some mods may have side effects, such as additional files created after launch or modified save file, which cannot be
 undone by simply removing all deployed mods. For this case Limo offers a simple backup system. In this tab you can add backup
 targets (a directory or a file) and for each of them however many named backups as you need. When you create a new backup for an
@@ -71,6 +75,7 @@ can select which version of the backup target is active (i.e has the name of the
 *Backup* column.
 
 ## Setting up deployers
+
 Now that the new application has been created, it is time to tell Limo where the installed mods should be deployed to. 
 As described above, this is done by so called *deployers* which are available in 3 different types:
 
@@ -92,7 +97,8 @@ For the Skyrim example, this tutorial will create 3 Deployers:
 
 The following steps are needed to create these Deployers:
 
-###Data
+### Data
+
 If you imported Skyrim from Steam, a deployer by the name of *Install* already exists and can be edited. For this
 open the *Deployers* tab, select *Install* from the drop down menu and then click on *Edit* in the tool button next to the drop down menu. 
 
@@ -112,7 +118,8 @@ Ensure that the type is set to *Case Matching Deployer*. Once you are done, clic
  *Tip: Copy the target directory path to make the next steps easier.*
  
 
-###Bin
+### Bin
+
 This will be a new deployer, so click the + button next to the deployer selection box. Make sure you pick the directory containing *SkyrimSE.exe* as
 *Target directory* and chose the *Case Matching Deployer* to avoid issues with case mismatches in mod files.
 
@@ -120,7 +127,8 @@ This will be a new deployer, so click the + button next to the deployer selectio
 	<img src="images/create_bin_depl.png"/>
 </p>
 
-###Plugins
+### Plugins
+
 If you imported Skyrim from Steam, edit the existing *Prefix* deployer, else create a new one. Once you select *Loot Deployer* as a type, a new input field
 *Source directory* will appear. This path is used by the *Loot Deployer* to check for installed plugins, so in the case of Skyrim this has to
 point to the game's *DATA* directory. The target directory is where the respective game's plugins.txt and loadorder.txt files are stored. 
@@ -134,7 +142,8 @@ In Skyrim's case this is
 	<img src="images/create_loot_depl.png"/>
 </p>
 
-##(Optional) Setting up a NexusMods API key
+## (Optional) Setting up a NexusMods API key
+
 To get an API key, you first have to create an account on the NexusMods [website](https://www.nexusmods.com/) and then generate a
 new key through your [account settings](https://www.nexusmods.com/users/myaccount?tab=api).
 Afterwards, open the Limo settings by clicking the button in the top right corner of the main window. The *Set API key* button in the
@@ -143,7 +152,8 @@ you can optionally enter a password in the dialog. If you leave the password fie
 which has the advantage that you do not have to enter a password to access the API, but is less secure if someone gets access to your
 device.
 
-##Installing mods
+## Installing mods
+
 Once you are done setting up deployers you can start installing some mods. Limo offers 2 methods of installing a new mod:
 
  1. Drag and drop archives or directories into the *Mods* or *Deployers* tab. This extract archives if needed and then imports the mod. 
@@ -215,7 +225,8 @@ At this point you can either repeat this process for all other mods or, alternat
 	<img src="images/mods_installed.png"/>
 </p>
 
-##(Optional) Adding tags
+## (Optional) Adding tags
+
 While the number of mods installed for this tutorial is fairly low, keeping track of which mod does what in large mod lists can be difficult. 
 To make this task a little easier, you can create tags which can then be assigned either manually or automatically to your mods. 
 As an example, this tutorial will show you how to create a tag that will be automatically applied to all mods containing a plugin file
@@ -265,7 +276,8 @@ filter panel (which will reapply all auto tags for all mods) or by right clickin
 	<img src="images/plugin_filtered.png"/>
 </p>
 
-##Deploying mods and resolving conflicts
+## Deploying mods and resolving conflicts
+
 When installing mods you will inevitably run into conflicts, where either more than one mod is trying to overwrite the same file or mods are overwriting
 new files created by other mods. To view and resolve these conflicts, click on the *Deployers* tab and then select the *Data* deployer. 
 
@@ -315,6 +327,7 @@ Mods are only in conflict with other mods of the same color when there is no mod
  all direct conflicts for a mod, right click it and select *Show Mod Conflicts*. 
  
 ### The Plugins deployer
+
 Now that you have deployed your mods you could start the game. In the case of Skyrim, however, there is one more thing to take care
 of: The *Plugins* deployer. If you select it in the drop down menu, you will see a list of all plugin files currently in Skyrim's *Data* directory. 
 You could now reorder them just like you did with the mods in the other deployer, but it is recommended you do **not** do this manually for
@@ -347,6 +360,7 @@ For more information on how to create your own rules, visit the LOOT [website](h
  have active, open the filters panel, click on the *Active Mods* checkbox and then click twice on the *Light* checkbox to filter them out. 
  
 ### Profiles
+
 Profiles allow you to manage different mod setups for the same game without having to reinstall mods. A profile stores mod assignments
 to deployers and shares the installed mods with all other profiles for the same app. If you want the ability to quickly switch between the modded
 version and a vanilla version for an app, simply create a new profile and do not chose the *Clone* option. The new profile will have no mods assigned
@@ -354,6 +368,7 @@ to any of the deployers. If you click *Deploy* while this profile is active, all
 switch to your *Default* profile and click *Deploy* again.
 
 ## (Optional) Updating mods
+
 Limo can check your installed mods for available updates on the NexusMods website, if you have set an API key. This only works if Limo
 knows the mod URL, which is always the case for mods downloaded directly through Limo. If you manually downloaded a mod, you can add its URL
 by right clicking the mod in the *Mods* tab and selecting *Edit Sources* and then placing the URL in the *Remote source* field. As an example for how
