@@ -203,6 +203,7 @@ This dialog contains the following fields:
  
 To install SKSE, enter a name and the version you have downloaded. Since SKSE has to be installed into the directory containing *SkyrimSE.exe*, 
 select the *Bin* deployer.
+
 **Important:** Select a root level 1 to remove the *skse64_2_02_06* directory or SKSE will not work. 
 
 <p align="center">
@@ -217,6 +218,12 @@ files and directories in the mod's *Data* directory, while *SKSE* contains every
 <p align="center">
 	<img src="images/first_mod.png"/>
 </p>
+
+**Note:** For SKSE to work, you have to use it's own executable instead of the one from Skyrim. Here is an easy way to do this:
+
+1. Right click on the SKSE mod (the one from the *Bin* deployer) and click on *Browse Files*
+2. Copy the file *skse64_loader.exe* and rename the copy to *SkyrimSELauncher.exe*
+
 
 At this point you can either repeat this process for all other mods or, alternatively, you can download them directly through Limo by clicking on
 *Mod Manager Download* on a mod's NexusMods page when you have set an API key. For this tutorial, a few additional mods have been installed. 
