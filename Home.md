@@ -26,7 +26,11 @@ If the app you wish to mod is a game currently installed through Steam, you can 
 some of these fields filled in for you. As Skyrim is such a game, this function will be used here. After importing a game from Steam, a new
 checkbox *Import deployers* appears. This option will create some default deployers for the game: One targeting the installation directory
  and one targeting the games prefix.
- 
+
+**Update**: From version 1.0.7 onward, *Import from Steam* will now automatically set up all necessary
+deployers for Skyrim automatically. This means you do not have to follow the steps in the *Setting up deployers*
+section. Reading it may still help you understand how Limo works.
+
 <p align="center">
 	<img src="images/new_app_done.png"/>
 </p>
