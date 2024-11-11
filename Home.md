@@ -25,10 +25,10 @@ Since hard links can only be created for files on the same partition, you should
 If the app you wish to mod is a game currently installed through Steam, you can click *Import from Steam* to select your game and have
 some of these fields filled in for you. As Skyrim is such a game, this function will be used here. After importing a game from Steam, a new
 checkbox *Import deployers* appears. This option will create some default deployers for the game: One targeting the installation directory
- and one targeting the games prefix.
+and one targeting the games prefix.
 
 **Update**: From version 1.0.7 onward, *Import from Steam* will now automatically set up all necessary
-deployers for Skyrim automatically. This means you do not have to follow the steps in the *Setting up deployers*
+deployers for Skyrim. This means you do not have to follow the steps in the *Setting up deployers*
 section. Reading it may still help you understand how Limo works.
 
 <p align="center">
@@ -89,8 +89,15 @@ when they would be overwritten and restores the backups if the overwriting mod i
 of file and directory names to match the case of those in the target directory and of other mods. This solves the issue that mods created
 on Windows, which uses a case invariant file system, do not work on Linux if the mod author used the incorrect case for files or directories. 
 - Loot Deployer: Some Bethesda games use plugins (usually with the file endings .esp / .esl / .esm) which have to be added to specific files in the game's
- prefix directory. The *Loot Deployer* does this automatically and additionally allows you to sort plugins through LOOT's masterlists and custom userlists. 
- It also informs you about a plugins type and can check for conflicting records with other plugins.
+prefix directory. The *Loot Deployer* does this automatically and additionally allows you to sort plugins through LOOT's masterlists and custom userlists. 
+It also informs you about a plugins type and can check for conflicting records with other plugins.
+- Reverse Deployer: This deployer type keeps track of files in its target directory created by external tools like Nemesis or by the game itself while it is running.
+All files are listed in the *Deployer* tab and can be enabled/ disabled like mods. It provides two additional settings:
+	- Use ignore list: When this is checked, all files currently in the target directory (except for those managed by other deployers) are added to an ignore list.
+	This can be used to prevent the deployer from showing vanilla game files. The ignore list can be updated or deleted at any time by editing the deployer.
+	- Separate directories for profiles: When this is *NOT* checked, all profiles will share the same list of files and only differ in their activation status.
+	When checked, every profile has its own directory and file list, allowing for the different versions of the same file to be managed by different profiles.
+	This is useful for managing different save files for different profiles.
 
 For the Skyrim example, this tutorial will create 3 Deployers:
 
