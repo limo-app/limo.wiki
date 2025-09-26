@@ -1,44 +1,69 @@
-# Limo tutorial
+# Limo Tutorial
+Thank you for your interest in **Limo**! This tutorial demonstrates the tool's core features with a walkthrough of modding Skyrim Special Edition. For those modding other games, this process would be very similar.
 
-This is a short introduction to Limo which demonstrates some of the core features by going over an example setup for the game Skyrim.
-
-## Adding a new application
-
-On first launch you will be created with a dialog for adding a new target application to Limo.
+## Adding A New Application
+On first launch, a dialog for adding a new target application to Limo appears:
 
 <p align="center">
 	<img src="images/new_app.png"/>
 </p>
 
-Here you can enter some information about the application you wish to mod:
+This dialog also appears when adding or editing other applications. These values can be edited at any time later.
 
-- Name (mandatory): An arbitrary name used to identify the application.
-- Version: While this is optional, the value you enter here will be used by the FOMOD dialog to automatically select some options during installation. You 
-can always changes these selections during the mod installation if you wish.
-- Icon path: This icon will be shown next to the apps name in Limo.
-- Staging directory (mandatory): When installing a mod with Limo it is first stored in the so called staging directory. 
-**This must NOT be part of the app you wish to mod.** When you later deploy your installed mods, Limo creates hard links for every mod file in the 
-target app directory in order to preserve disk space. While you can optionally chose to deploy mods by copy, it is highly recommended you do not do so.
-Since hard links can only be created for files on the same partition, you should chose a staging directory on the partition that contains your target app.
-- Command: This is used to launch your application from within Limo.
+### The Application Dialog
+In this dialog, Limo asks for several things:
 
-If the app you wish to mod is a game currently installed through Steam, you can click *Import from Steam* to select your game and have
-some of these fields filled in for you. As Skyrim is such a game, this function will be used here. After importing a game from Steam, a new
-checkbox *Import deployers* appears. This option will create some default deployers for the game: One targeting the installation directory
-and one targeting the games prefix.
+#### Name
+**Required.** An arbitrary name used to identify the application.
+<br>Example: `Skyrim Special Edition`
 
-**Update**: From version 1.0.7 onward, *Import from Steam* will now automatically set up all necessary
-deployers for Skyrim. This means you do not have to follow the steps in the *Setting up deployers*
-section. Reading it may still help you understand how Limo works.
+#### Version
+A string representing the application's version.
+<br>Example: `1.6.1170`
+> [!TIP]
+> Although optional, the value entered here is be used by the FOMOD dialog to automatically select options when installing mods. It is recommended to set this.
+
+#### Icon path
+A string path to an icon that shows up next to the app in Limo.
+<br>Example: `/home/username/.steam/steam/appcache/librarycache/<APP_ID>/icon.jpg`
+> [!TIP]
+> Steam's App ID for Skyrim Special Edition is `489830`. You can find your game's App ID by right-clicking the game in your Library, then clicking on `Properties`, then `Updates`.
+
+#### Staging directory
+**Required.** A string path that points to the application's "staging directory."
+<br>Example: `/mnt/<YOUR_DEVICE_HERE>/SkyrimSE Staging Area`
+
+> [!CAUTION]
+> ***This must NOT be within the app you wish to mod!*** When you later deploy your installed mods, Limo creates hard links for every mod file in the target app directory in order to preserve disk space. While you can optionally chose to deploy mods by copy, it is highly recommended you do not do so. Since hard links can only be created for files on the same partition, you should chose a staging directory on the partition that contains your target app.
+
+#### Command
+A string containing a command and its arguments/flags.
+<br>Example: `xdg-open steam://rungameid/489830`
+
+---
+
+### Importing From Steam
+If the game you wish to mod is currently installed through Steam, you can click the `Import From Steam` button to select your game and have
+some of these fields filled in for you. After importing, a checkbox labeled `Import deployers` appears. Checking this box creates default "deployers" for the game: one targeting the installation directory and one targeting the games prefix. You will learn more about deployers later in this tutorial.
+
+> [!NOTE]
+> From version 1.0.7 onward, the `Import From Steam` button will automatically set up all necessary deployers for Skyrim. This means that you do not have to follow the steps in the [Setting Up Deployers](#setting-up-deployers) section, but reading the section is still recommended to understand how Limo works.
 
 <p align="center">
 	<img src="images/new_app_done.png"/>
 </p>
 
-Once you are done with the dialog, the new app is created and the main window will show. Here you will find 4 tabs:
+Once all required fields are filled and the `OK` button is clicked, the new app is created and the main window will show. Clicking cancel will close the dialog and make no changes.
 
-### App
+## Limo's Main Window
 
+Limo's main window is, by design, the main way of interacting with Limo.
+
+### Top Bar
+At the top of the window is a bar with several buttons and features.
+
+### Tabs
+#### App Tab
 This tab gives an overview of the application, including how many mods are currently installed and which deployers you have created. 
 You may also add a number of tools, which are simply named commands, in the *Tools* widget. For this tutorial, a tool named *protontricks*
 with the command *protontricks 489830 --gui* has been added as an example. All tools can be launched from within Limo with the button
@@ -59,17 +84,17 @@ Alternatively, create a script file containing all commands and then enter the p
 	<img src="images/app_tab.png"/>
 </p>
 
-### Mods
+#### Mods Tab
 
 All the mods you have installed for this app will be listed here. This view can be used to edit, remove or filter your installed mods. 
 
-### Deployers
+#### Deployers Tab
 
 In order to use an installed mod in your application, it first has to be hard linked or copied from the staging directory to the apps installation directory. 
 This is done by a number of deployers, each of which manages its own load order of mods and has a seperate directory to which mods will
 be deployed. You can add, remove and edit them as well as their load order in this tab.
 
-### Backups
+#### Backups Tab
 
 Some mods may have side effects, such as additional files created after launch or modified save file, which cannot be
 undone by simply removing all deployed mods. For this case Limo offers a simple backup system. In this tab you can add backup
@@ -78,28 +103,30 @@ existing target, Limo copies that directory or file and places it with a differe
 can select which version of the backup target is active (i.e has the name of the original file or directory) through a drop down menu in the
 *Backup* column.
 
-## Setting up deployers
+## Deployers
 
-Now that the new application has been created, it is time to tell Limo where the installed mods should be deployed to. 
-As described above, this is done by so called *deployers* which are available in 3 different types:
+Now that the new application has been created, it is time to tell Limo _where_ the installed mods should be placed. Limo achieves this using *deployers*, of which there are four different types. Each type has its own method and its own purpose.
 
-- Simple Deployer: Hard links or copies all mods in its load order to its target directory. Automatically creates backups of original files
+### Simple Deployer
+A Simple Deployer hard links or copies all mods in its load order to its target directory. Automatically creates backups of original files
 when they would be overwritten and restores the backups if the overwriting mod is removed.
-- Case Matching Deployer: Performs the same functions as the Simple Deployer with an additional step before the deployment: Adapts the case
-of file and directory names to match the case of those in the target directory and of other mods. This solves the issue that mods created
-on Windows, which uses a case invariant file system, do not work on Linux if the mod author used the incorrect case for files or directories. 
-- Loot Deployer: Some Bethesda games use plugins (usually with the file endings .esp / .esl / .esm) which have to be added to specific files in the game's
-prefix directory. The *Loot Deployer* does this automatically and additionally allows you to sort plugins through LOOT's masterlists and custom userlists. 
-It also informs you about a plugins type and can check for conflicting records with other plugins.
-- Reverse Deployer: This deployer type keeps track of files in its target directory created by external tools like Nemesis or by the game itself while it is running.
-All files are listed in the *Deployer* tab and can be enabled/ disabled like mods. It provides two additional settings:
-	- Use ignore list: When this is checked, all files currently in the target directory (except for those managed by other deployers) are added to an ignore list.
-	This can be used to prevent the deployer from showing vanilla game files. The ignore list can be updated or deleted at any time by editing the deployer.
-	- Separate directories for profiles: When this is *NOT* checked, all profiles will share the same list of files and only differ in their activation status.
-	When checked, every profile has its own directory and file list, allowing for the different versions of the same file to be managed by different profiles.
-	This is useful for managing different save files for different profiles.
 
-For the Skyrim example, this tutorial will create 3 Deployers:
+### Case Matching Deployer
+Performs the same functions as the Simple Deployer with an additional step before the deployment: it adapts the case of file and directory names to match the case of those in the target directory and of other mods.
+
+In Linux, files and directories are case-sensitive; however, [in Windows, files and directory names are _not_ case-sensitive,](https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity) meaning `Pictures/` and `PICTURES/` lead to the same folder and `my_file.txt` and `MY_FILE.txt` lead to the same file. Furthermore, mod authors may choose to name their folders in capital letters (ex.`FOMOD`) or proper case (ex. `Meshes`). The Case Matching Deployer ensures that folders and files are named consistently for Linux's sake.
+
+### Loot Deployer
+Some Bethesda games use plugins (usually with the file endings .esp / .esl / .esm) which have to be added to specific files in the game's prefix directory. The Loot Deployer does this automatically and additionally allows you to sort plugins through LOOT's masterlists and custom userlists. Additionally, the Loot Deployer provides warnings for plugins and can check for conflicting records with other plugins.
+
+### Reverse Deployer
+This deployer type keeps track of files in its target directory created by external tools like Nemesis or by the game itself while it is running. All files are listed in the *Deployer* tab and can be enabled/ disabled like mods. It provides two additional settings:
+* `Use ignore list`: When this is checked, all files currently in the target directory (except for those managed by other deployers) are added to an ignore list. This can be used to prevent the deployer from showing vanilla game files. The ignore list can be updated or deleted at any time by editing the deployer.
+* `Separate directories for profiles`: When this is *NOT* checked, all profiles will share the same list of files and only differ in their activation status. When checked, every profile has its own directory and file list, allowing for the different versions of the same file to be managed by different profiles. This is useful for managing different save files for different profiles.
+
+### Setting Up Deployers
+
+For the Skyrim example, this tutorial will create three deployers:
 
 - Data (Case Matching Deployer): This targets Skyrim's *Data* directory. Almost all of the mods for Skyrim, with the above mentioned exceptions, will be
  managed by this Deployer.
@@ -108,7 +135,7 @@ For the Skyrim example, this tutorial will create 3 Deployers:
 
 The following steps are needed to create these Deployers:
 
-### Data
+#### Data
 
 If you imported Skyrim from Steam, a deployer by the name of *Install* already exists and can be edited. For this
 open the *Deployers* tab, select *Install* from the drop down menu and then click on *Edit* in the tool button next to the drop down menu. 
@@ -129,7 +156,7 @@ Ensure that the type is set to *Case Matching Deployer*. Once you are done, clic
  *Tip: Copy the target directory path to make the next steps easier.*
  
 
-### Bin
+#### Bin
 
 This will be a new deployer, so click the + button next to the deployer selection box. Make sure you pick the directory containing *SkyrimSE.exe* as
 *Target directory* and chose the *Case Matching Deployer* to avoid issues with case mismatches in mod files.
@@ -138,7 +165,7 @@ This will be a new deployer, so click the + button next to the deployer selectio
 	<img src="images/create_bin_depl.png"/>
 </p>
 
-### Plugins
+#### Plugins
 
 If you imported Skyrim from Steam, edit the existing *Prefix* deployer, else create a new one. Once you select *Loot Deployer* as a type, a new input field
 *Source directory* will appear. This path is used by the *Loot Deployer* to check for installed plugins, so in the case of Skyrim this has to
