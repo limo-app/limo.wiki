@@ -1,4 +1,4 @@
-# Limo Tutorial
+# Welcome
 Thank you for your interest in **Limo**! This tutorial demonstrates the tool's core features with a walkthrough of modding Skyrim Special Edition. For those modding other games, this process would be very similar.
 
 ## Adding A New Application
