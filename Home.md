@@ -230,11 +230,20 @@ files and directories in the mod's *Data* directory, while *SKSE* contains every
 	<img src="images/first_mod.png"/>
 </p>
 
-**Note:** For SKSE to work, you have to use it's own executable instead of the one from Skyrim. Here is an easy way to do this:
+SKSE is now installed and managed by Limo, completely separate from Skyrim's original files! For SKSE to work, however, its executable `skse64_loader.exe` must be ran instead of Skyrim's default executable. _How do we fix this problem?_
 
-1. Right click on the SKSE mod (the one from the *Bin* deployer) and click on *Browse Files*
-2. Copy the file *skse64_loader.exe* and rename the copy to *SkyrimSELauncher.exe*
+First, consider how one would install SKSE manually. Its executables and its `Data` folder would be placed in Skyrim's root folder—the one containing `SkyrimSE.exe`. Then, `skse64_loader.exe` could be ran directly or, more commonly, through either a mod manager or Steam.
 
+Lucky for us, we don't have to do that: SKSE is installed and managed by Limo! Recall that we have two mods installed: "SKSE" and "SKSE [Data]"; later in this guide, when we deploy our installed mods, these two mods shall be placed into Skyrim's directory based on their deployer type. This means that SKSE, being under the "Bin" deployer, will be placed in Skyrim's root folder, and "SKSE [Data]" will be placed in Skyrim's `Data` folder.
+
+If you are confused by all this talk of "deployers," that's fine! You will learn more later in [Deploying Mods and Resolving Conflicts](#deploying-mods-and-resolving-conflicts) as you read on! Here is how we solve the SKSE executable problem, though:
+1. Click on the tab labeled "Mods."
+2. Find SKSE in the list. If you did not rename it, its default name may be `skse64_2_02_06` or something similar.
+3. There will be two mods. Find the one containing binaries. You can tell them apart by what kind of deployer it is under.
+4. Right-click on the binary mod, then click on the `Browse Files` option.
+5. In your file viewer, make a copy of `skse64_loader.exe` and name it `SkyrimSELauncher.exe`.
+
+That's all! Again, when we deploy mods later, this new executable that we copied shall overwrite Skyrim's original executable. Then, if we ever want to revert to original files, we can undeploy our mods, giving us the original file back.
 
 At this point you can either repeat this process for all other mods or, alternatively, you can download them directly through Limo by clicking on
 *Mod Manager Download* on a mod's NexusMods page when you have set an API key. For this tutorial, a few additional mods have been installed. 
