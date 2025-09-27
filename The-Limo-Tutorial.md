@@ -107,19 +107,19 @@ can select which version of the backup target is active (i.e has the name of the
 
 Now that the new application has been created, it is time to tell Limo _where_ the installed mods should be placed. Limo achieves this using *deployers*, of which there are four different types. Each type has its own method and its own purpose.
 
-### Simple Deployer
+#### Simple Deployer
 A Simple Deployer hard links or copies all mods in its load order to its target directory. Automatically creates backups of original files
 when they would be overwritten and restores the backups if the overwriting mod is removed.
 
-### Case Matching Deployer
+#### Case Matching Deployer
 Performs the same functions as the Simple Deployer with an additional step before the deployment: it adapts the case of file and directory names to match the case of those in the target directory and of other mods.
 
 In Linux, files and directories are case-sensitive; however, [in Windows, files and directory names are _not_ case-sensitive,](https://learn.microsoft.com/en-us/windows/wsl/case-sensitivity) meaning `Pictures/` and `PICTURES/` lead to the same folder and `my_file.txt` and `MY_FILE.txt` lead to the same file. Furthermore, mod authors may choose to name their folders in capital letters (ex.`FOMOD`) or proper case (ex. `Meshes`). The Case Matching Deployer ensures that folders and files are named consistently for Linux's sake.
 
-### Loot Deployer
+#### Loot Deployer
 Some Bethesda games use plugins (usually with the file endings .esp / .esl / .esm) which have to be added to specific files in the game's prefix directory. The Loot Deployer does this automatically and additionally allows you to sort plugins through LOOT's masterlists and custom userlists. Additionally, the Loot Deployer provides warnings for plugins and can check for conflicting records with other plugins.
 
-### Reverse Deployer
+#### Reverse Deployer
 This deployer type keeps track of files in its target directory created by external tools like Nemesis or by the game itself while it is running. All files are listed in the *Deployer* tab and can be enabled/ disabled like mods. It provides two additional settings:
 * `Use ignore list`: When this is checked, all files currently in the target directory (except for those managed by other deployers) are added to an ignore list. This can be used to prevent the deployer from showing vanilla game files. The ignore list can be updated or deleted at any time by editing the deployer.
 * `Separate directories for profiles`: When this is *NOT* checked, all profiles will share the same list of files and only differ in their activation status. When checked, every profile has its own directory and file list, allowing for the different versions of the same file to be managed by different profiles. This is useful for managing different save files for different profiles.
