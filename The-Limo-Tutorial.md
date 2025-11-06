@@ -34,7 +34,7 @@ A string path to an icon that shows up next to the app in Limo.
 <br>Example: `/mnt/<YOUR_DEVICE_HERE>/SkyrimSE Staging Area`
 
 > [!CAUTION]
-> ***This must NOT be within the app you wish to mod!*** When you later deploy your installed mods, Limo creates hard links for every mod file in the target app directory in order to preserve disk space. While you can optionally chose to deploy mods by copy, it is highly recommended you do not do so. Since hard links can only be created for files on the same partition, you should chose a staging directory on the partition that contains your target app.
+> ***This must NOT be within the app you wish to mod!*** When you later deploy your installed mods, Limo creates hard links for every mod file in the target app directory in order to preserve disk space. While you can optionally chose to deploy mods by copy, it is highly recommended you do not do so. Since hard links can only be created for files on the same partition, you should choose a staging directory on the partition that contains your target app.
 
 #### Command
 A string containing a command and its arguments/flags.
